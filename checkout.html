@@ -1,41 +1,177 @@
-<!doctype html>
+
+
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout BLACKJACK</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acessar Mentoria | BLACKJACK</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;background:#050907;color:#f0fff6;font:16px Arial;min-height:100vh;display:grid;place-items:center;padding:20px}.box{width:min(520px,100%);background:#10251b;border:1px solid #19c37d66;border-radius:16px;padding:28px}.brand{color:#19c37d;letter-spacing:3px;font:bold 24px Georgia}.muted{color:#b8c8be}.price{font:48px Georgia;color:#19c37d;margin:12px 0}label{display:block;margin:18px 0 7px;font-weight:bold}input{width:100%;padding:15px;border-radius:8px;border:1px solid #466b58;background:#07110b;color:white;font-size:16px}.btn{width:100%;padding:16px;border:0;border-radius:8px;background:#19c37d;color:#04150c;font-weight:bold;font-size:15px;margin-top:22px;cursor:pointer}.btn:disabled{opacity:.5}.status{white-space:pre-wrap;margin-top:16px;color:#d9f5e5}a{color:#19c37d}
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#07150f;
+    color:white;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px
+}
+
+.container{
+    width:100%;
+    max-width:420px;
+    background:#10251b;
+    padding:35px 25px;
+    border-radius:16px;
+    border:1px solid #245c3d;
+    text-align:center
+}
+
+.logo{
+    font-size:30px;
+    color:#19c37d;
+    letter-spacing:3px;
+    font-weight:bold
+}
+
+h2{margin:15px 0}
+
+p{
+    color:#b8c9be;
+    font-size:14px;
+    margin-bottom:20px;
+    line-height:1.5
+}
+
+input{
+    width:100%;
+    padding:16px;
+    margin-bottom:15px;
+    border-radius:8px;
+    border:1px solid #35644b;
+    background:#07150f;
+    color:white;
+    outline:none
+}
+
+input:focus{border-color:#19c37d}
+
+button{
+    width:100%;
+    padding:16px;
+    background:#19c37d;
+    color:#07150f;
+    border:none;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer
+}
+
+button:hover{background:#12a96a}
+
+#mensagem{
+    margin-top:18px;
+    font-size:14px;
+    line-height:1.5
+}
+
+#mensagem.erro{color:#ff7777}
+
+a{
+    color:#b8c9be;
+    font-size:13px;
+    display:block;
+    margin-top:15px;
+    text-decoration:none
+}
 </style>
 </head>
+
 <body>
-<main class="box">
-<div class="brand">BLACKJACK</div>
-<p class="muted">Atendimento direto no WhatsApp</p>
-<h1>Mentoria de Estratégia</h1>
-<div class="price">R$ 4,99</div>
-<p class="muted">Pix e Cartão de Crédito • Vaga via WhatsApp</p>
-<form id="f"><label>Nome completo</label><input id="nome" required minlength="5" placeholder="Seu nome completo"><label>E-mail</label><input id="email" type="email" required placeholder="Seu melhor e-mail"><button class="btn" id="go" type="submit">COMPRAR PELO WHATSAPP</button></form>
-<div class="status" id="s"></div>
-<p class="muted" style="font-size:13px"><a href="index.html">Voltar</a> • <a href="retorno.html">Já paguei, quero acessar</a></p>
-</main>
+
+<div class="container">
+
+<div class="logo">BLACKJACK</div>
+
+<h2>Acesse sua mentoria</h2>
+
+<p>
+Informe seu <b>nome completo e e-mail</b>
+para solicitar sua mentoria.
+Nossa equipe entrará em contato pelo WhatsApp.
+</p>
+
+<form id="formAcesso">
+
+<input
+id="nome"
+type="text"
+placeholder="Seu nome completo"
+required
+>
+
+<input
+id="email"
+type="email"
+placeholder="Seu melhor e-mail"
+required
+>
+
+<button id="botao" type="submit">
+CONTINUAR PARA PAGAMENTO
+</button>
+
+</form>
+
+<div id="mensagem"></div>
+
+<a href="index.html">← Voltar</a>
+
+</div>
+
 <script>
-const nomeEl=document.getElementById('nome'), emailEl=document.getElementById('email');
-nomeEl.value=localStorage.getItem('bj_nome')||''; emailEl.value=localStorage.getItem('bj_email')||'';
-document.getElementById('f').addEventListener('submit', async (e)=>{
-  e.preventDefault();
-  const b=document.getElementById('go'), s=document.getElementById('s');
-  const nome=nomeEl.value.trim(), email=emailEl.value.trim().toLowerCase();
-  if(nome.split(/\s+/).length<2){ s.textContent='Informe nome e sobrenome'; return; }
-  if(!email.includes('@')){ s.textContent='Informe um e-mail válido'; return; }
 
-  localStorage.setItem('bj_nome', nome);
-  localStorage.setItem('bj_email', email);
+const telefone = "5569992797439";
 
-  s.textContent='Abrindo seu WhatsApp...';
+const nomeEl = document.getElementById("nome");
+const emailEl = document.getElementById("email");
+const botao = document.getElementById("botao");
+const msg = document.getElementById("mensagem");
 
-  const msg = `Olá! Quero comprar a Mentoria BLACKJACK por R$ 4,99.%0A%0ANome: ${encodeURIComponent(nome)}%0AE-mail: ${encodeURIComponent(email)}%0A%0APode me passar o Pix / Link de pagamento?`;
-  const wa = `https://wa.me/5569992959785?text=${msg}`;
-  window.location.href = wa;
+document.getElementById("formAcesso").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    const nome = nomeEl.value.trim();
+    const email = emailEl.value.trim().toLowerCase();
+
+    if(!nome || !email){
+        msg.className = "erro";
+        msg.textContent = "Preencha seu nome e e-mail corretamente.";
+        return;
+    }
+
+    localStorage.setItem("bj_nome", nome);
+    localStorage.setItem("bj_email", email);
+
+    const mensagem =
+    `Olá, me chamo ${nome}, tenho interesse na mentoria BLACKJACK e desejo receber no meu e-mail: ${email}.`;
+
+    const link =
+    `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
+
+    botao.disabled = true;
+    botao.textContent = "ABRINDO WHATSAPP...";
+
+    window.location.href = link;
+
 });
+
 </script>
+
 </body>
 </html>
